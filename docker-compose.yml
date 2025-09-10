@@ -1,0 +1,24 @@
+version: "3.8"
+services:
+  unifi:
+    image: jacobalberty/unifi:v9.4.19
+    # image: jacobalberty/unifi:latest
+    # image: jacobalberty/unifi:v9.4
+    # image: jacobalberty/unifi:v9.0.114
+    # image: jacobalberty/unifi:v8.6.9
+    container_name: unifi-controller
+    restart: unless-stopped
+    ports:
+      - "8443:8443"        # Web UI
+      - "3478:3478/udp"    # STUN
+      - "10001:10001/udp"  # AP discovery
+      - "8080:8080"        # Device communication
+    environment:
+      TZ: "Europe/Kyiv"
+    volumes:
+      - ./data:/unifi
+    networks:
+      - unifi-network
+networks:
+  unifi-network:
+    driver: bridge

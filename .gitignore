@@ -1,0 +1,14 @@
+# Ignore runtime data and common local files
+data/
+
+# Environment files
+.env
+
+# Editor folders
+.vscode/
+
+# System files
+.DS_Store
+
+# Logs
+*.log
